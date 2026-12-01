@@ -65,7 +65,7 @@ RUN CGO_ENABLED=0 GOOS=linux go install \
     github.com/golang-migrate/migrate/v4/cmd/migrate@v4.19.1
 
 # Stage 2: Runtime (Debian Bookworm Slim - Minimal but stable)
-FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
 
 # Install runtime dependencies
 RUN echo "Installing runtime dependencies..." && \
