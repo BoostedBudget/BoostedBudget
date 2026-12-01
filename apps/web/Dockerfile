@@ -54,7 +54,7 @@ RUN find dist -type f -name '*.map' -delete && \
     echo "Confirmed: no .map files remain in dist/."
 
 # Stage 2: Runtime with Nginx (Debian-based)
-FROM nginx:stable@sha256:42c68eab6f7e22611786a9fe1d1c019e275c50185bd54b8f75dc2b9184322703
+FROM nginx:stable@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9
 
 # Install runtime dependencies
 RUN for i in 1 2 3; do \
