@@ -3,7 +3,7 @@
 # Note: Bun crashes under QEMU x86 emulation due to AVX instruction requirements
 # #1514: digest-pinned to node:22-alpine (multi-arch manifest list digest, resolved from
 # Docker Hub on 2026-08-12). Re-resolve this digest if the node major/tag is bumped.
-FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS builder
+FROM node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694 AS builder
 
 WORKDIR /build
 
@@ -54,7 +54,7 @@ RUN find dist -type f -name '*.map' -delete && \
     echo "Confirmed: no .map files remain in dist/."
 
 # Stage 2: Runtime with Nginx (Debian-based)
-FROM nginx:stable@sha256:42c68eab6f7e22611786a9fe1d1c019e275c50185bd54b8f75dc2b9184322703
+FROM nginx:stable@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9
 
 # Install runtime dependencies
 RUN for i in 1 2 3; do \
